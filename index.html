@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raul Shodmonbekov - DevOps Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header .title {
+            font-size: 1.5em;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        header .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 0.95em;
+            flex-wrap: wrap;
+        }
+
+        header .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        header .contact-info a:hover {
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        .experience-item,
+        .education-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .experience-item:last-child,
+        .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .job-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .company {
+            color: #667eea;
+            font-weight: 500;
+            font-size: 1.05em;
+            margin-bottom: 5px;
+        }
+
+        .date {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .responsibilities {
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .responsibilities li {
+            margin-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .skill-item::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .cert-card h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .cert-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header .title {
+                font-size: 1.2em;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <container>
+        <header>
+            <img src="CVphoto.jpeg" alt="Raul Shodmonbekov" class="profile-photo">
+            <h1>Raul Shodmonbekov</h1>
+            <div class="title">DevOps Engineer</div>
+            <div class="contact-info">
+                <a href="mailto:raul@example.com">📧 raul@example.com</a>
+                <a href="tel:+1234567890">📱 +1 (234) 567-890</a>
+                <a href="https://linkedin.com">🔗 LinkedIn</a>
+                <a href="https://github.com">💻 GitHub</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Professional Summary -->
+            <section>
+                <h2>Professional Summary</h2>
+                <div class="summary">
+                    <p>Results-driven <span class="highlight">DevOps Engineer</span> with 5+ years of experience designing, implementing, and managing cloud infrastructure and CI/CD pipelines. Proven expertise in containerization, infrastructure-as-code, and cloud platform optimization. Passionate about automating processes, improving system reliability, and mentoring development teams to follow DevOps best practices.</p>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section>
+                <h2>Professional Experience</h2>
+                
+                <div class="experience-item">
+                    <div class="job-title">Senior DevOps Engineer</div>
+                    <div class="company">Tech Cloud Solutions</div>
+                    <div class="date">January 2022 - Present</div>
+                    <ul class="responsibilities">
+                        <li>Architected and deployed Kubernetes clusters managing 100+ microservices across 3 cloud providers (AWS, GCP, Azure)</li>
+                        <li>Designed CI/CD pipelines using Jenkins and GitLab CI, reducing deployment time by 60%</li>
+                        <li>Implemented Infrastructure-as-Code using Terraform, managing 500+ cloud resources</li>
+                        <li>Led infrastructure cost optimization initiative, reducing monthly cloud spending by 40%</li>
+                        <li>Established monitoring and alerting systems using Prometheus and Grafana</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-title">DevOps Engineer</div>
+                    <div class="company">Digital Systems Inc.</div>
+                    <div class="date">June 2019 - December 2021</div>
+                    <ul class="responsibilities">
+                        <li>Managed AWS infrastructure for 15+ production applications serving 5M+ users</li>
+                        <li>Containerized 30+ legacy applications using Docker, improving deployment consistency</li>
+                        <li>Implemented automated infrastructure provisioning with Terraform and CloudFormation</li>
+                        <li>Developed monitoring dashboards and alert systems reducing MTTR by 50%</li>
+                        <li>Mentored 3 junior engineers on DevOps practices and tools</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-title">Junior DevOps Engineer</div>
+                    <div class="company">StartUp Innovations</div>
+                    <div class="date">March 2018 - May 2019</div>
+                    <ul class="responsibilities">
+                        <li>Deployed and maintained AWS EC2, RDS, and S3 infrastructure</li>
+                        <li>Created Bash and Python scripts to automate routine DevOps tasks</li>
+                        <li>Assisted in implementing Docker containerization for microservices</li>
+                        <li>Supported Linux system administration and server maintenance</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Technical Skills -->
+            <section>
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>☁️ Cloud Platforms</h4>
+                        <div class="skill-item">AWS (EC2, S3, RDS, Lambda, CloudFormation)</div>
+                        <div class="skill-item">Google Cloud Platform (Compute, Storage)</div>
+                        <div class="skill-item">Microsoft Azure (VMs, App Services)</div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🐳 Containerization</h4>
+                        <div class="skill-item">Docker & Docker Compose</div>
+                        <div class="skill-item">Kubernetes (K8s) - Advanced</div>
+                        <div class="skill-item">Helm Charts</div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>⚙️ Infrastructure-as-Code</h4>
+                        <div class="skill-item">Terraform</div>
+                        <div class="skill-item">CloudFormation</div>
+                        <div class="skill-item">Ansible</div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔄 CI/CD Platforms</h4>
+                        <div class="skill-item">Jenkins</div>
+                        <div class="skill-item">GitLab CI/CD</div>
+                        <div class="skill-item">GitHub Actions</div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>📊 Monitoring & Logging</h4>
+                        <div class="skill-item">Prometheus & Grafana</div>
+                        <div class="skill-item">ELK Stack (Elasticsearch, Logstash, Kibana)</div>
+                        <div class="skill-item">DataDog</div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>💻 Programming Languages</h4>
+                        <div class="skill-item">Python (Advanced)</div>
+                        <div class="skill-item">Bash/Shell Scripting</div>
+                        <div class="skill-item">Go (Intermediate)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Skills Summary -->
+            <section>
+                <h2>Key Competencies</h2>
+                <div class="skills-list">
+                    <span class="skill-badge">Microservices Architecture</span>
+                    <span class="skill-badge">High Availability</span>
+                    <span class="skill-badge">Disaster Recovery</span>
+                    <span class="skill-badge">Security & Compliance</span>
+                    <span class="skill-badge">Performance Optimization</span>
+                    <span class="skill-badge">Cost Management</span>
+                    <span class="skill-badge">Team Leadership</span>
+                    <span class="skill-badge">Linux Administration</span>
+                    <span class="skill-badge">Network Configuration</span>
+                    <span class="skill-badge">Database Management</span>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section>
+                <h2>Certifications</h2>
+                <div class="certifications">
+                    <div class="cert-card">
+                        <h4>AWS Certified Solutions Architect</h4>
+                        <p>Professional Level</p>
+                        <p style="margin-top: 10px; color: #999;">Amazon Web Services</p>
+                    </div>
+                    <div class="cert-card">
+                        <h4>Certified Kubernetes Administrator</h4>
+                        <p>CKA</p>
+                        <p style="margin-top: 10px; color: #999;">Linux Foundation</p>
+                    </div>
+                    <div class="cert-card">
+                        <h4>HashiCorp Certified</h4>
+                        <p>Terraform Associate</p>
+                        <p style="margin-top: 10px; color: #999;">HashiCorp</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section>
+                <h2>Education</h2>
+                
+                <div class="education-item">
+                    <div class="job-title">Bachelor of Science in Computer Science</div>
+                    <div class="company">State University</div>
+                    <div class="date">Graduated: May 2018</div>
+                    <p>GPA: 3.8/4.0 | Dean's List</p>
+                </div>
+
+                <div class="education-item">
+                    <div class="job-title">Advanced Diploma in Cloud Engineering</div>
+                    <div class="company">Cloud Academy Online</div>
+                    <div class="date">Completed: August 2021</div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Raul Shodmonbekov | DevOps Engineer | <span class="highlight">Building Reliable Infrastructure</span></p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Available for consulting and full-time opportunities</p>
+        </footer>
+    </container>
+</body>
+</html>
